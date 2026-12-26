@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warsha — made-to-order furniture, Cairo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Warsha home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#5b3b2a"/><path d="M8 21v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6" fill="none" stroke="#f0e2cf" stroke-width="2.2" stroke-linecap="round"/><path d="M8 17h16" stroke="#f0e2cf" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Warsha</span>
+  </a>
+  <nav class="topnav">
+    <a href="#catalogue">Catalogue</a>
+    <a href="#how">How it is made</a>
+    <button class="btn btn-ghost" type="button" data-open-basket>Basket <span class="pill" id="basketCount">0</span></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">MADE TO ORDER · CAIRO WORKSHOP</p>
+      <h1>Furniture built to the centimetre you actually have.</h1>
+      <p class="lede">Warsha makes sofas, tables and storage in a workshop in Shubra. Pick a piece, choose the fabric and the size, and the price updates as you go. Every order is built after it is placed, in six to eight weeks.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#catalogue">Browse the catalogue</a>
+        <a class="btn btn-quiet" href="#how">How it is made</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="420" height="300" fill="#efe4d4"/>
+        <rect x="60" y="150" width="300" height="70" rx="14" fill="#8d6547"/>
+        <rect x="60" y="110" width="300" height="52" rx="14" fill="#a37452"/>
+        <rect x="76" y="220" width="16" height="34" rx="4" fill="#5b3b2a"/>
+        <rect x="328" y="220" width="16" height="34" rx="4" fill="#5b3b2a"/>
+        <circle cx="330" cy="70" r="26" fill="#c9a06f"/>
+        <line x1="330" y1="96" x2="330" y2="140" stroke="#5b3b2a" stroke-width="5"/>
+        <rect x="36" y="254" width="348" height="4" rx="2" fill="#d8c6ae"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="catalogue" id="catalogue">
+    <div class="cat-head">
+      <h2>The catalogue</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How a Warsha piece is made</h2>
+    <ol class="steps">
+      <li><strong>Choose and measure.</strong> Pick a piece and a size from the catalogue; the price includes the frame, the foam and the fabric you select.</li>
+      <li><strong>We cut in the workshop.</strong> Beech frame, kiln-dried, joined with dowels and glue, not staples. Fabric is cut after the frame is approved.</li>
+      <li><strong>Delivered assembled.</strong> Six to eight weeks from the order, delivered inside Cairo and assembled in the room it will live in.</li>
+    </ol>
+    <p class="fine">Two years on the frame, one year on the foam and the stitching. Fabric samples can be seen at the workshop by appointment.</p>
+  </section>
+</main>
+
+<!-- product panel -->
+<div class="panel" id="productPanel" hidden>
+  <div class="panel-card" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close">×</button>
+    <div class="panel-art" id="panelArt" aria-hidden="true"></div>
+    <div class="panel-body">
+      <p class="eyebrow" id="panelCat">—</p>
+      <h2 id="panelTitle">—</h2>
+      <p class="panel-desc" id="panelDesc"></p>
+
+      <fieldset class="opt">
+        <legend>Fabric</legend>
+        <div class="swatches" id="swatches"></div>
+      </fieldset>
+
+      <fieldset class="opt">
+        <legend>Size</legend>
+        <div class="sizes" id="sizes"></div>
+      </fieldset>
+
+      <dl class="panel-rows">
+        <div><dt>Price</dt><dd id="panelPrice">—</dd></div>
+        <div><dt>Lead time</dt><dd id="panelLead">—</dd></div>
+      </dl>
+      <button class="btn btn-solid btn-block" type="button" id="addToBasket">Add to basket</button>
+      <p class="fine">Made to order. Nothing is charged on this page; it is a demo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- basket drawer -->
+<div class="drawer" id="basketDrawer" hidden>
+  <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Your basket</h2>
+      <button class="panel-close" type="button" data-close-basket aria-label="Close">×</button>
+    </div>
+    <p class="basket-empty" id="basketEmpty">Nothing in the basket yet.</p>
+    <ul class="basket-list" id="basketList"></ul>
+    <dl class="panel-rows">
+      <div><dt>Items</dt><dd id="basketItems">0</dd></div>
+      <div><dt>Total</dt><dd id="basketTotal">0 EGP</dd></div>
+      <div><dt>Delivery</dt><dd>Inside Cairo, included</dd></div>
+    </dl>
+    <button class="btn btn-solid btn-block" type="button" id="placeOrder" disabled>Place the order</button>
+    <p class="fine">Demo only: no order is sent and no payment is taken.</p>
+  </div>
+</div>
+
+<div class="modal" id="doneModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <p class="eyebrow">ORDER PLACED</p>
+    <h2 id="doneTitle">The workshop has your order</h2>
+    <p class="done-line" id="doneLine"></p>
+    <dl class="panel-rows">
+      <div><dt>Reference</dt><dd id="doneRef">—</dd></div>
+      <div><dt>Total</dt><dd id="doneTotal">—</dd></div>
+    </dl>
+    <p class="fine">This is a portfolio demo; nothing was charged and no order exists.</p>
+    <button class="btn btn-solid btn-block" type="button" data-close-done>Done</button>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>Warsha is a fictional furniture workshop. Every piece, price, fabric and lead time on this page was invented for a portfolio demo; no order is real and no payment is taken.</p>
+  <p class="credit">Designed &amp; built by Eng Saber</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
